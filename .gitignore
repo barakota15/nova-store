@@ -1,0 +1,6 @@
+.DS_Store
+.impeccable/
+wp/site/
+wp/server.log
+__pycache__/
+*.pyc

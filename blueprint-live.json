@@ -1,0 +1,132 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "landingPage": "/",
+  "preferredVersions": {
+    "php": "8.3",
+    "wp": "latest"
+  },
+  "features": {
+    "networking": true
+  },
+  "login": false,
+  "steps": [
+    {
+      "step": "setSiteLanguage",
+      "language": "ar"
+    },
+    {
+      "step": "setSiteOptions",
+      "options": {
+        "blogname": "Nova Store",
+        "blogdescription": "Smart Technology for Less – تكنولوجيا ذكية بسعر أقل",
+        "permalink_structure": "/%postname%/",
+        "WPLANG": "ar",
+        "timezone_string": "Africa/Cairo"
+      }
+    },
+    {
+      "step": "installTheme",
+      "themeData": {
+        "resource": "wordpress.org/themes",
+        "slug": "kadence"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "wordpress.org/plugins",
+        "slug": "elementor"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "wordpress.org/plugins",
+        "slug": "wpforms-lite"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "wordpress.org/plugins",
+        "slug": "wordpress-seo"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "mkdir",
+      "path": "/wordpress/nova-assets"
+    },
+    {
+      "step": "writeFile",
+      "path": "/wordpress/nova-assets/logo.png",
+      "data": {
+        "resource": "url",
+        "url": "https://raw.githubusercontent.com/barakota15/nova-store/main/assets/logo.png"
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/wordpress/nova-assets/favicon.png",
+      "data": {
+        "resource": "url",
+        "url": "https://raw.githubusercontent.com/barakota15/nova-store/main/assets/favicon.png"
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/wordpress/nova-assets/hero.jpg",
+      "data": {
+        "resource": "url",
+        "url": "https://raw.githubusercontent.com/barakota15/nova-store/main/assets/hero.jpg"
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/wordpress/nova-assets/catalog.jpg",
+      "data": {
+        "resource": "url",
+        "url": "https://raw.githubusercontent.com/barakota15/nova-store/main/assets/catalog.jpg"
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/wordpress/nova-assets/blog.jpg",
+      "data": {
+        "resource": "url",
+        "url": "https://raw.githubusercontent.com/barakota15/nova-store/main/assets/blog.jpg"
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/wordpress/nova-assets/nova-style.css",
+      "data": {
+        "resource": "url",
+        "url": "https://raw.githubusercontent.com/barakota15/nova-store/main/web-setup/nova-style.css"
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/wordpress/nova-assets/setup_nova.php",
+      "data": {
+        "resource": "url",
+        "url": "https://raw.githubusercontent.com/barakota15/nova-store/main/web-setup/setup_nova.php"
+      }
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php require '/wordpress/nova-assets/setup_nova.php';"
+    }
+  ]
+}
